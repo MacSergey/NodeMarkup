@@ -2934,5 +2934,10 @@ namespace IMT
 		/// [UPDATED] The mod is compatible with the game version 1.21.1-f5.
 		/// </summary>
 		public static string Mod_WhatsNewMessage1_15 => LocaleManager.GetString("Mod_WhatsNewMessage1_15", Culture);
+
+		/// <summary>
+		/// [UPDATED] The mod is compatible with the game version 1.21.2-f5.
+		/// </summary>
+		public static string Mod_WhatsNewMessage1_15_1 => LocaleManager.GetString("Mod_WhatsNewMessage1_15_1", Culture);
 	}
 }

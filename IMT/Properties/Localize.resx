@@ -2163,4 +2163,8 @@ It can take time if there are a lot of segments.</value>
 [FIXED] Getting incorrect default style for tracks.
 [FIXED] Incorrect placement of props when random shift is set.</value>
   </data>
+  <data name="Mod_WhatsNewMessage1_15_1" xml:space="preserve">
+    <value>[UPDATED] The mod is compatible with the game version 1.21.2-f5.
+[FIXED] Loading of marking template assets on game version 1.21.2-f5.</value>
+  </data>
 </root>
