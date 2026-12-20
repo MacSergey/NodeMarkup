@@ -32,6 +32,7 @@ namespace IMT
         protected override string IdRaw => "IntersectionMarkingTool";
         public override List<ModVersion> Versions { get; } = new List<ModVersion>
         {
+            new ModVersion(new Version(1,15,1), new DateTime(2026, 12, 20)),
             new ModVersion(new Version(1,15), new DateTime(2026, 3, 11)),
             new ModVersion(new Version(1,14,8), new DateTime(2025, 9, 29)),
             new ModVersion(new Version(1,14,7), new DateTime(2025, 5, 23)),
@@ -71,7 +72,7 @@ namespace IMT
             new ModVersion(new Version(1,1), new DateTime(2020, 7, 14)),
             new ModVersion(new Version(1,0), new DateTime(2020, 7, 7)),
         };
-        protected override Version RequiredGameVersion => new Version(1, 21, 1, 5);
+        protected override Version RequiredGameVersion => new Version(1, 21, 2, 5);
 
         public override string NameRaw => "Intersection Marking Tool";
         public override string Description => !IsBeta ? Localize.Mod_Description : CommonLocalize.Mod_DescriptionBeta;
@@ -374,9 +375,12 @@ namespace IMT
             return AddTranspiler(typeof(Mod), nameof(Mod.LoadingManagerLoadCustomContentTranspiler), nestedType, "MoveNext");
         }
 
-        private const int gameObjectVarIndex = 47;
-        private const int component7VarIndex = 54;
-        private const int flagVarIndex = 55;
+        // Local variable indexes of LoadingManager.<LoadCustomContent>c__Iterator5.MoveNext.
+        // They changed in game 1.21.2-f5 (a RaceTeamInfo/ParadeGroupInfo/EventInfo component
+        // and an ExpansionBitMask local were added), so the old 47/54/55 indexes no longer match.
+        private const int gameObjectVarIndex = 50;
+        private const int component7VarIndex = 57;
+        private const int flagVarIndex = 61;
         private static IEnumerable<CodeInstruction> LoadingManagerLoadCustomContentTranspiler(ILGenerator generator, IEnumerable<CodeInstruction> instructions)
         {
             var newInstructions = new List<CodeInstruction>(instructions);
